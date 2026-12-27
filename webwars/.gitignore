@@ -1,0 +1,78 @@
+# Build artifacts only
+build/
+hedgewars/build/
+*.o
+*.a
+*.so
+*.wasm
+*.js.mem
+*.data
+*.wasm.map
+
+# But DO track the final build output in dist/
+!dist/hwengine.wasm
+!dist/hwengine.js
+
+# Dependencies
+node_modules/
+emsdk/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+npm-debug.log*
+
+# Environment
+.env
+.env.local
+
+# Temporary
+tmp/
+temp/
+*.tmp
+hedgewars/rust/lib-hwengine-future/target/
+
+# Hedgewars server build artifacts (reproducible via cabal build)
+hedgewars/gameServer/dist-newstyle/
+bin/hedgewars-server
+
+# Infrastructure secrets — never commit
+INFRA.md
+*.pem
+
+# Admin panel runtime data
+admin/*.db
+admin/nginx-dev.conf
+
+# Internal dev context
+AGENTS.md
+AmazonQ.md
+admin/__pycache__/
+GAP_ANALYSIS.md
+hedgewars/rust/hedgewars-server/target/
+
+# Codex adoption: preserve private migration sources locally
+.codex/legacy/
+.codex/migration-manifest.json
+.agents/skills/**/.env
+.agents/skills/**/activation.json
+.agents/skills/**/.*state*.json
+
+# Private development knowledge belongs in webwars-agent, not game publication
+PROGRESS.md
+.codex/
+.agents/
+
+# Private MCP credentials and local migration evidence
+.codex/private/
+.codex/validation.json
